@@ -10,33 +10,74 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CardapioRouteImport } from './routes/cardapio'
+import { Route as CelebracoesRouteImport } from './routes/celebracoes'
+import { Route as ExperienciaRouteImport } from './routes/experiencia'
+import { Route as VisiteRouteImport } from './routes/visite'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CardapioRoute = CardapioRouteImport.update({
+  id: '/cardapio',
+  path: '/cardapio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CelebracoesRoute = CelebracoesRouteImport.update({
+  id: '/celebracoes',
+  path: '/celebracoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperienciaRoute = ExperienciaRouteImport.update({
+  id: '/experiencia',
+  path: '/experiencia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VisiteRoute = VisiteRouteImport.update({
+  id: '/visite',
+  path: '/visite',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cardapio': typeof CardapioRoute
+  '/celebracoes': typeof CelebracoesRoute
+  '/experiencia': typeof ExperienciaRoute
+  '/visite': typeof VisiteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cardapio': typeof CardapioRoute
+  '/celebracoes': typeof CelebracoesRoute
+  '/experiencia': typeof ExperienciaRoute
+  '/visite': typeof VisiteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cardapio': typeof CardapioRoute
+  '/celebracoes': typeof CelebracoesRoute
+  '/experiencia': typeof ExperienciaRoute
+  '/visite': typeof VisiteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/cardapio' | '/celebracoes' | '/experiencia' | '/visite'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/cardapio' | '/celebracoes' | '/experiencia' | '/visite'
+  id:
+    '__root__' | '/' | '/cardapio' | '/celebracoes' | '/experiencia' | '/visite'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CardapioRoute: typeof CardapioRoute
+  CelebracoesRoute: typeof CelebracoesRoute
+  ExperienciaRoute: typeof ExperienciaRoute
+  VisiteRoute: typeof VisiteRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +89,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cardapio': {
+      id: '/cardapio'
+      path: '/cardapio'
+      fullPath: '/cardapio'
+      preLoaderRoute: typeof CardapioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/celebracoes': {
+      id: '/celebracoes'
+      path: '/celebracoes'
+      fullPath: '/celebracoes'
+      preLoaderRoute: typeof CelebracoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experiencia': {
+      id: '/experiencia'
+      path: '/experiencia'
+      fullPath: '/experiencia'
+      preLoaderRoute: typeof ExperienciaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/visite': {
+      id: '/visite'
+      path: '/visite'
+      fullPath: '/visite'
+      preLoaderRoute: typeof VisiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CardapioRoute: CardapioRoute,
+  CelebracoesRoute: CelebracoesRoute,
+  ExperienciaRoute: ExperienciaRoute,
+  VisiteRoute: VisiteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

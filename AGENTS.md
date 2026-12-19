@@ -42,3 +42,8 @@ Can you help me with the following actions:
 null
 ## Verificação e Qualidade
 null
+
+## Restaurant website architecture
+- Keep the public restaurant site in TanStack file routes and share its header/footer through RestaurantShell in the root Outlet; this keeps navigation consistent.
+- Keep Taquaral public contact data and pure meal/WhatsApp rules in src/lib/restaurant.ts; this prevents unit confusion and makes the rules testable.
+- This demonstration is an informational site with external contact links, not an account or reservation system; no persistence is required.
